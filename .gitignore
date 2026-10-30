@@ -1,0 +1,6 @@
+.upstream/
+work/
+out/
+*.iso
+*.sfs
+*.tar.gz
