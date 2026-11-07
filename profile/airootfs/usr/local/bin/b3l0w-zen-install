@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Instala Zen Browser desde Flathub.
+#
+# Zen solo se distribuye como Flatpak upstream y como AppImage sin
+# actualizaciones. Flatpak es la vía que mantiene el navegador al día
+# y la que el template de Noctalia (zen-browser) sabe encontrar en
+# ~/.var/app/app.zen_browser.zen/.zen.
+#
+# Es idempotente: si ya está instalado, no hace nada.
+set -euo pipefail
+
+if ! command -v flatpak >/dev/null; then
+	printf '✗ flatpak no está instalado\n' >&2
+	exit 1
+fi
+
+flatpak remote-add --if-not-exists flathub \
+	https://flathub.org/repo/flathub.flatpakrepo
+
+if flatpak info app.zen_browser.zen >/dev/null 2>&1; then
+	printf '✓ Zen ya está instalado\n'
+	exit 0
+fi
+
+printf '▸ Instalando Zen Browser (%s)\n' "${1:-stable}"
+printf '  descarga ~150 MB\n'
+flatpak install -y flathub app.zen_browser.zen
+printf '✓ Zen instalado\n'
