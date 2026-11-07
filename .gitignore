@@ -4,3 +4,7 @@ out/
 *.iso
 *.sfs
 *.tar.gz
+
+# build artifacts
+work*/
+out*/
