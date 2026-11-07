@@ -124,9 +124,9 @@ strings:
     productName:         b3l0wz3r0-os
     shortProductName:    b3l0w
     version:             2026.11
-    shortVersion:        2022-09-17
+    shortVersion:        2026.11
     versionedName:       b3l0wz3r0-os
-    shortVersionedName:  CachyOS
+    shortVersionedName:  b3l0w
     bootloaderEntryName: b3l0w
 
 # These images are loaded from the branding module directory.

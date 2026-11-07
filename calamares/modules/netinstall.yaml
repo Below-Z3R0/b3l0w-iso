@@ -1,5 +1,5 @@
-- name: "CachyOS"
-  description: "needed CachyOS packages"
+- name: "b3l0w"
+  description: "paquetes base de b3l0wz3r0-os"
   hidden: true
   selected: true
   critical: true
@@ -124,7 +124,7 @@
           - unzip
           - xz
       - name: "fonts"
-        description: "CachyOS font selection"
+        description: "selección de fuentes"
         selected: true
         packages:
           - adobe-source-han-sans-cn-fonts
@@ -201,7 +201,7 @@
           - vi
           - wget
           - ripgrep
-- name: "CachyOS - ZFS - Kernels"
+- name: "b3l0w - ZFS - Kernels"
   description: "Kernel ZFS built in modules are needed for the zfs filesystem and their kernel"
   hidden: false
   selected: false
@@ -214,7 +214,7 @@
     - linux-cachyos-hardened-zfs
     - linux-cachyos-pds-zfs
     - linux-cachyos-tt-zfs
-- name: "CachyOS Kernels"
+- name: "b3l0w Kernels"
   description: "Selection of different cachyos kernels"
   hidden: false
   selected: false
