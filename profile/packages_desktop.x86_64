@@ -201,3 +201,10 @@ kwallet-pam
 kitty
 fish
 fastfetch
+
+# b3l0w: repo propio + bootloader
+b3l0w-keyring
+b3l0w-cli
+limine
+limine-mkinitcpio-hook
+limine-snapper-sync

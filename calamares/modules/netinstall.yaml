@@ -721,3 +721,20 @@
     - espeak-ng
     - mousetweaks
     - orca
+
+- name: "b3l0w"
+  description: "Paquetes propios de b3l0wz3r0-os"
+  hidden: true
+  selected: true
+  critical: true
+  packages:
+     - b3l0w-keyring
+     - b3l0w-cli
+     - boot-preview
+     - kitty-shapes
+     - noctalia-b3l0w
+     - umbriel-b3l0w
+     - xdg-desktop-portal-umbriel-b3l0w
+     - limine
+     - limine-mkinitcpio-hook
+     - limine-snapper-sync
