@@ -220,7 +220,6 @@ lib32-vulkan-radeon
 flatpak
 xdg-desktop-portal
 xdg-desktop-portal-gtk
-xdg-desktop-portal-kde
 ffmpeg
 mangohud
 gamescope
