@@ -1,0 +1,106 @@
+# STARTED AT: 2026-11-10 05:58:28.578606537 -05:00
+# VERSION: 0.33.0
+# ARGS: rate-mirrors --save /tmp/tmp.vhv4AAMrA5 cachyos
+# FETCHED MIRRORS: 19
+# MIRRORS LEFT AFTER FILTERING: 19
+# JUMP #1
+# EXPLORING PA
+# VISITED PA
+#     + NEIGHBOR US (by HubsFirst)
+# [US] SpeedTestResult { speed: 5.5 MB/s; elapsed: 998ms; connection_time: 297ms }
+# [US] SpeedTestResult { speed: 231.5 KB/s; elapsed: 966ms; connection_time: 412ms }
+#     TOP NEIGHBOR - CONNECTION TIME: US - 297ms
+#     TOP NEIGHBOR - SPEED: US - 5.5 MB/s
+# 
+# JUMP #2
+# EXPLORING US
+#     + NEIGHBOR KR (by HubsFirst)
+#     + NEIGHBOR DE (by HubsFirst)
+# [DE] FAILED TO CONNECT TO https://mirror.mergedcloud.de/cachyos/repo/x86_64/cachyos/cachyos.files
+# [KR] SpeedTestResult { speed: 492.5 KB/s; elapsed: 910ms; connection_time: 646ms }
+# [KR] SpeedTestResult { speed: 626.2 KB/s; elapsed: 1.00s; connection_time: 1.64s }
+#     TOP NEIGHBOR - CONNECTION TIME: KR - 646ms
+#     TOP NEIGHBOR - SPEED: KR - 626.2 KB/s
+# 
+# JUMP #3
+# EXPLORING KR
+#     + NEIGHBOR RU (by DistanceFirst)
+#     + NEIGHBOR SE (by DistanceFirst)
+#     + NEIGHBOR AT (by DistanceFirst)
+# [AT] SpeedTestResult { speed: 2.7 MB/s; elapsed: 980ms; connection_time: 848ms }
+# [SE] SpeedTestResult { speed: 323.6 KB/s; elapsed: 782ms; connection_time: 847ms }
+# [RU] SpeedTestResult { speed: 354.2 KB/s; elapsed: 924ms; connection_time: 1.57s }
+#     TOP NEIGHBOR - CONNECTION TIME: SE - 847ms
+#     TOP NEIGHBOR - SPEED: AT - 2.7 MB/s
+# 
+# JUMP #4
+# EXPLORING SE
+#     + NEIGHBOR IT (by DistanceFirst)
+#     + NEIGHBOR CH (by DistanceFirst)
+# EXPLORING AT
+# [IT] SpeedTestResult { speed: 545.4 KB/s; elapsed: 990ms; connection_time: 903ms }
+# [IT] SpeedTestResult { speed: 321.1 KB/s; elapsed: 969ms; connection_time: 1.14s }
+# [CH] SpeedTestResult { speed: 912.3 KB/s; elapsed: 996ms; connection_time: 1.22s }
+#     TOP NEIGHBOR - CONNECTION TIME: IT - 903ms
+#     TOP NEIGHBOR - SPEED: CH - 912.3 KB/s
+# 
+# JUMP #5
+# EXPLORING IT
+# EXPLORING CH
+# BLANK ITERATION
+# COUNTRY JUMPING YIELDED TOO FEW MIRRORS (10), ADDING OTHERS TO UNLABELED
+# 
+
+# TESTING UNLABELED MIRRORS
+# [US] FAILED TO CONNECT TO https://mirror.hjk.gg/cachyos/repo/x86_64/cachyos/cachyos.files
+# SpeedTestResult { speed: 2.0 MB/s; elapsed: 996ms; connection_time: 653ms }
+# SpeedTestResult { speed: 1.1 MB/s; elapsed: 999ms; connection_time: 658ms }
+# [US] SpeedTestResult { speed: 673.1 KB/s; elapsed: 986ms; connection_time: 682ms }
+# [US] SpeedTestResult { speed: 1.7 MB/s; elapsed: 842ms; connection_time: 881ms }
+# SpeedTestResult { speed: 717.9 KB/s; elapsed: 975ms; connection_time: 886ms }
+# [KR] SpeedTestResult { speed: 289.1 KB/s; elapsed: 997ms; connection_time: 971ms }
+# SpeedTestResult { speed: 1.1 MB/s; elapsed: 997ms; connection_time: 2.09s }
+# 
+
+# RE-TESTING TOP MIRRORS
+# [US] SpeedTestResult { speed: 5.2 MB/s; elapsed: 978ms; connection_time: 246ms }
+# [AT] SpeedTestResult { speed: 2.4 MB/s; elapsed: 985ms; connection_time: 400ms }
+# SpeedTestResult { speed: 4.5 MB/s; elapsed: 553ms; connection_time: 288ms }
+# [US] SpeedTestResult { speed: 4.3 MB/s; elapsed: 978ms; connection_time: 488ms }
+# SpeedTestResult { speed: 3.1 MB/s; elapsed: 995ms; connection_time: 313ms }
+# ==== RESULTS (top re-tested) ====
+#   1. [US] SpeedTestResult { speed: 5.2 MB/s; elapsed: 978ms; connection_time: 246ms } -> https://us-mnz.soulharsh007.dev/cachyos/repo/
+#   2. SpeedTestResult { speed: 4.5 MB/s; elapsed: 553ms; connection_time: 288ms } -> https://mirror.krfoss.org/cachyos/repo/
+#   3. [US] SpeedTestResult { speed: 4.3 MB/s; elapsed: 978ms; connection_time: 488ms } -> https://us.cachyos.org/repo/
+#   4. SpeedTestResult { speed: 3.1 MB/s; elapsed: 995ms; connection_time: 313ms } -> https://mirror5.krfoss.org/cachyos/repo/
+#   5. [AT] SpeedTestResult { speed: 2.4 MB/s; elapsed: 985ms; connection_time: 400ms } -> https://at.cachyos.org/repo/
+#   6. SpeedTestResult { speed: 1.1 MB/s; elapsed: 999ms; connection_time: 658ms } -> https://cdn77.cachyos.org/repo/
+#   7. [CH] SpeedTestResult { speed: 912.3 KB/s; elapsed: 996ms; connection_time: 1.22s } -> https://mirror.hb9hil.org/cachyos/repo/
+#   8. SpeedTestResult { speed: 717.9 KB/s; elapsed: 975ms; connection_time: 886ms } -> https://cdn.lansing2600.org/cachyos/repo/
+#   9. [US] SpeedTestResult { speed: 673.1 KB/s; elapsed: 986ms; connection_time: 682ms } -> https://mirror.lug.umbc.edu/cachyos/repo/
+#  10. [KR] SpeedTestResult { speed: 626.2 KB/s; elapsed: 1.00s; connection_time: 1.64s } -> https://mirror.pileus.kr/cachyos/repo/
+#  11. [IT] SpeedTestResult { speed: 545.4 KB/s; elapsed: 990ms; connection_time: 903ms } -> https://cachyos-mirror.m1k.cloud/repo/
+#  12. [KR] SpeedTestResult { speed: 492.5 KB/s; elapsed: 910ms; connection_time: 646ms } -> https://mirror.keiminem.com/cachyos/repo/
+#  13. [RU] SpeedTestResult { speed: 354.2 KB/s; elapsed: 924ms; connection_time: 1.57s } -> https://wan.metrosg.ru/cachyos/repo/
+#  14. [SE] SpeedTestResult { speed: 323.6 KB/s; elapsed: 782ms; connection_time: 847ms } -> https://mirror.zyner.org/cachyos/repo/
+#  15. [IT] SpeedTestResult { speed: 321.1 KB/s; elapsed: 969ms; connection_time: 1.14s } -> https://cachyos.next-works.it/repo/
+#  16. [KR] SpeedTestResult { speed: 289.1 KB/s; elapsed: 997ms; connection_time: 971ms } -> https://mirror2.keiminem.com/cachyos/repo/
+#  17. [US] SpeedTestResult { speed: 231.5 KB/s; elapsed: 966ms; connection_time: 412ms } -> https://mirrors.lansing2600.org/cachyos/repo/
+# FINISHED AT: 2026-11-10 05:58:47.795894136 -05:00
+Server = https://us-mnz.soulharsh007.dev/cachyos/repo/$arch_v3/$repo
+Server = https://mirror.krfoss.org/cachyos/repo/$arch_v3/$repo
+Server = https://us.cachyos.org/repo/$arch_v3/$repo
+Server = https://mirror5.krfoss.org/cachyos/repo/$arch_v3/$repo
+Server = https://at.cachyos.org/repo/$arch_v3/$repo
+Server = https://cdn77.cachyos.org/repo/$arch_v3/$repo
+Server = https://mirror.hb9hil.org/cachyos/repo/$arch_v3/$repo
+Server = https://cdn.lansing2600.org/cachyos/repo/$arch_v3/$repo
+Server = https://mirror.lug.umbc.edu/cachyos/repo/$arch_v3/$repo
+Server = https://mirror.pileus.kr/cachyos/repo/$arch_v3/$repo
+Server = https://cachyos-mirror.m1k.cloud/repo/$arch_v3/$repo
+Server = https://mirror.keiminem.com/cachyos/repo/$arch_v3/$repo
+Server = https://wan.metrosg.ru/cachyos/repo/$arch_v3/$repo
+Server = https://mirror.zyner.org/cachyos/repo/$arch_v3/$repo
+Server = https://cachyos.next-works.it/repo/$arch_v3/$repo
+Server = https://mirror2.keiminem.com/cachyos/repo/$arch_v3/$repo
+Server = https://mirrors.lansing2600.org/cachyos/repo/$arch_v3/$repo

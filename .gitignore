@@ -8,3 +8,6 @@ out/
 # build artifacts
 work*/
 out*/
+
+# generado por build-iso.sh
+pacman-build.conf
