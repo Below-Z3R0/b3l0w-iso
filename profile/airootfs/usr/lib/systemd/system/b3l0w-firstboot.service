@@ -1,0 +1,27 @@
+# b3l0wz3r0-os — primer arranque del sistema instalado.
+#
+# Lo que necesita red (flatpaks del perfil desktop) no se puede hacer en el
+# chroot de Calamares. Corre una sola vez: al terminar toca el marcador
+# /var/lib/b3l0w/firstboot-done y no vuelve a ejecutarse.
+#
+# Si flatpak no está instalado todavía (p. ej. porque falta correr
+# `b3l0w install system --profile=desktop --apply`), el unit se saltea por
+# la Condition y no deja marcador: cuando flatpak aparezca, corre al
+# siguiente arranque.
+[Unit]
+Description=b3l0w firstboot: flatpaks del perfil
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/b3l0w/firstboot-done
+ConditionPathExists=/usr/bin/flatpak
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+ExecStart=/usr/bin/flatpak install -y flathub app.zen_browser.zen org.upscayl.Upscayl org.vinegarhq.Sober
+ExecStartPost=/usr/bin/mkdir -p /var/lib/b3l0w
+ExecStartPost=/usr/bin/touch /var/lib/b3l0w/firstboot-done
+
+[Install]
+WantedBy=multi-user.target

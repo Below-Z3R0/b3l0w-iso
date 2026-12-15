@@ -63,7 +63,7 @@ QDialogButtonBox {
 #debugButton {
     background-color: none;
     font: bold 8px;
-    color: #ffffff;
+    color: #e5d5ab;
     height: 32px;
     padding: 0px;
     border: none;

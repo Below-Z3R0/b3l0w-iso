@@ -11,3 +11,6 @@ out*/
 
 # generado por build-iso.sh
 pacman-build.conf
+# copias que arma build-iso.sh (las fuentes son dotfiles/ y calamares/)
+profile/airootfs/usr/share/b3l0w/dotfiles/
+profile/airootfs/etc/calamares/

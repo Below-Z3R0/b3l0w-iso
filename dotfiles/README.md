@@ -11,6 +11,7 @@ Se aplican **con backup**: si el destino existe, queda como `<destino>.bak-<fech
 | `fastfetch/` | `~/.config/fastfetch` | las tres configs del greeting (completa, min, micro) |
 | `noctalia/` | `~/.config/noctalia` | `config.toml` del shell |
 | `umbriel/` | `~/.config/umbriel` | `config.toml` (keybinds) + `noctalia.toml` |
+| `kitty/` | `~/.config/kitty` | `kitty.conf` + `themes/noctalia.conf` y `noctalia-dark.conf` |
 
 ## Qué NO se versiona a propósito
 

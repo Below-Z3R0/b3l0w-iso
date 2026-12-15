@@ -175,10 +175,10 @@ images:
 # branding component also ships a stylesheet.qss. Then they are
 # the corresponding CSS attributes of #sidebarApp.
 style:
-   SidebarBackground:        "#292F34"
-   SidebarText:              "#FFFFFF"
-   SidebarTextCurrent:       "#292F34"
-   SidebarBackgroundCurrent: "#00CED1"
+   SidebarBackground:        "#2e2223"
+   SidebarText:              "#e5d5ab"
+   SidebarTextCurrent:       "#2e2223"
+   SidebarBackgroundCurrent: "#e5d5ab"
 ### SLIDESHOW
 #
 # The slideshow is displayed during execution steps (e.g. when the
