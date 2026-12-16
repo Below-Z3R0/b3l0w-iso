@@ -39,6 +39,9 @@ if [ -f "$cfg/noctalia/settings.toml" ]; then
 		install -d "$home/.local/state/noctalia/plugins/materialized"
 		cp -a "$cfg/noctalia/plugins/materialized/." "$home/.local/state/noctalia/plugins/materialized/"
 	fi
+	# La config ya viene armada: saltear el wizard de bienvenida de Noctalia
+	# (el marker es lo que chequea Noctalia: state/noctalia/.setup-complete).
+	: > "$home/.local/state/noctalia/.setup-complete"
 fi
 
 # Wallpaper del perfil (settings.toml lo referencia bajo $HOME/Pictures/...).
