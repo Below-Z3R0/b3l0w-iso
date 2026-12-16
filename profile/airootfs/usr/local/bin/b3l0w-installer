@@ -2,8 +2,27 @@
 # Abre Calamares en la live de b3l0wz3r0-os con la config de b3l0w-iso
 # (/etc/calamares/settings.conf).
 #
-# No se usa /usr/local/bin/calamares-online.sh de CachyOS: ese descarga
-# cachyos-calamares-next y pisa /etc/calamares/settings.conf con el de CachyOS
-# (settings_online.conf), y su lanzador (cachyos-hello) compara la ISO contra
-# cachyos.org/versions.json y avisa "testing ISO".
-exec pkexec-wrapper calamares "$@"
+# No usa /usr/local/bin/calamares-online.sh de CachyOS: ese descarga
+# cachyos-calamares-next y pisa /etc/calamares/settings.conf con el de CachyOS.
+# Tampoco pkexec-wrapper: pkexec queda esperando auth de polkit y en la live
+# liveuser no tiene contraseña. liveuser está en wheel con sudo NOPASSWD.
+#
+# Las apps lanzadas por umbriel no heredan WAYLAND_DISPLAY ni XDG_RUNTIME_DIR
+# (solo DISPLAY del Xwayland); se derivan acá para que Qt use wayland.
+rt=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+wl=${WAYLAND_DISPLAY:-}
+if [ -z "$wl" ]; then
+	for s in "$rt"/wayland-*; do
+		[ -S "$s" ] || continue
+		wl=${s##*/}
+		break
+	done
+fi
+exec sudo env \
+	XDG_RUNTIME_DIR="$rt" \
+	WAYLAND_DISPLAY="$wl" \
+	DISPLAY="${DISPLAY:-}" \
+	XDG_SESSION_TYPE="${XDG_SESSION_TYPE:-wayland}" \
+	XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-umbriel}" \
+	QT_QPA_PLATFORM=wayland \
+	/usr/bin/calamares "$@"
