@@ -34,4 +34,6 @@ file_permissions=(
   ["/usr/local/bin/prepare-live-desktop.sh"]="0:0:755"
   ["/usr/local/bin/nvidia-module-loader"]="0:0:755"
   ["/usr/local/bin/pkexec-wrapper"]="0:0:755"
+  ["/usr/local/bin/b3l0w-user-config"]="0:0:755"
+  ["/usr/local/bin/b3l0w-installer"]="0:0:755"
 )

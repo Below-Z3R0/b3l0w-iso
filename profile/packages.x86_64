@@ -16,7 +16,6 @@ b3l0w-calamares
 cachyos-cli-installer-new
 cachyos-drm-awaiter
 cachyos-fish-config
-cachyos-hello
 cachyos-hooks
 cachyos-keyring
 cachyos-mirrorlist
@@ -181,7 +180,6 @@ fastfetch
 b3l0w-keyring
 b3l0w-cli
 zen-browser-b3l0w
-steam-devices
 vulkan-intel
 vulkan-radeon
 lib32-mesa
@@ -192,7 +190,6 @@ ffmpeg
 zenity
 xdg-user-dirs
 noto-fonts-emoji
-b3l0w-gaming-meta
 b3l0w-desktop-meta
 
 # b3l0w: utilaje de escritorio en la live (la base CachyOS lo trae, nuestro recorte lo había dejado fuera)

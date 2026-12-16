@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar b3l0wz3r0-os
+Name[en]=Install b3l0wz3r0-os
+Comment=Instalador de b3l0wz3r0-os
+Exec=/usr/local/bin/b3l0w-installer
+Icon=calamares
+Terminal=false
+Categories=System;

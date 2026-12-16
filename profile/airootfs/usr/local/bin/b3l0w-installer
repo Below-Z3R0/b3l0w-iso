@@ -1,0 +1,9 @@
+#!/bin/sh
+# Abre Calamares en la live de b3l0wz3r0-os con la config de b3l0w-iso
+# (/etc/calamares/settings.conf).
+#
+# No se usa /usr/local/bin/calamares-online.sh de CachyOS: ese descarga
+# cachyos-calamares-next y pisa /etc/calamares/settings.conf con el de CachyOS
+# (settings_online.conf), y su lanzador (cachyos-hello) compara la ISO contra
+# cachyos.org/versions.json y avisa "testing ISO".
+exec pkexec-wrapper calamares "$@"

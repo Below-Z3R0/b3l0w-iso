@@ -16,16 +16,14 @@ if [[ -d "$src" ]]; then
 	cp -a "$src"/. /etc/calamares/
 fi
 
-# Dotfiles del liveuser: la sesión live es Umbriel + Noctalia (barra), igual
-# que el sistema instalado. Sin esto umbriel arranca con la config default
-# (sin autostart de noctalia → sin barra ni fondo).
-dot=/usr/share/b3l0w/dotfiles
-if [[ -d "$dot" ]] && id liveuser >/dev/null 2>&1; then
-	install -d -o liveuser -g liveuser -m 700 /home/liveuser/.config
-	for d in fish noctalia umbriel fastfetch kitty; do
-		[[ -d "$dot/$d" ]] || continue
-		install -d -o liveuser -g liveuser "/home/liveuser/.config/$d"
-		cp -a "$dot/$d/." "/home/liveuser/.config/$d/"
-	done
-	chown -R liveuser:liveuser /home/liveuser/.config
+# Config de usuario del liveuser (dotfiles + Noctalia + plugins + wallpaper).
+# La sesión live es Umbriel + Noctalia (barra), igual que el sistema instalado.
+# Si no, umbriel arranca con la config default y noctalia sin config ni plugins.
+if id liveuser >/dev/null 2>&1; then
+	b3l0w-user-config liveuser
+	# Autostart del instalador en la live (antes lo hacía cachyos-hello).
+	install -d -o liveuser -g liveuser /home/liveuser/.config/autostart
+	cp /usr/share/applications/b3l0w-installer.desktop \
+		/home/liveuser/.config/autostart/b3l0w-installer.desktop
+	chown liveuser:liveuser /home/liveuser/.config/autostart/b3l0w-installer.desktop
 fi

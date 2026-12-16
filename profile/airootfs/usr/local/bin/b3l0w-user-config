@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+#
+# Deploy de la config de usuario de b3l0wz3r0-os sobre el home de un usuario:
+# dotfiles (fish, noctalia, umbriel, fastfetch, kitty), el estado de Noctalia
+# (settings.toml + plugins materializados), el wallpaper y el path al plugin
+# local b3l0w/settings.
+#
+# Lo usan customize_airootfs.sh (liveuser, en el build de la ISO) y
+# shellprocess@b3l0w (usuario instalado, después de Calamares).
+#
+#   uso: b3l0w-user-config <usuario>
+set -euo pipefail
+
+user=${1:?uso: b3l0w-user-config <usuario>}
+home=$(getent passwd "$user" | cut -d: -f6)
+if [ -z "$home" ] || [ ! -d "$home" ]; then
+	echo "b3l0w-user-config: el home de $user no existe ($home)" >&2
+	exit 1
+fi
+
+dot=/usr/share/b3l0w/dotfiles
+cfg="$home/.config"
+
+install -d -m 755 "$cfg"
+for d in fish noctalia umbriel fastfetch kitty; do
+	[ -d "$dot/$d" ] || continue
+	install -d "$cfg/$d"
+	cp -a "$dot/$d/." "$cfg/$d/"
+done
+
+# Noctalia guarda lo que edita la UI en state/settings.toml y materializa los
+# plugins habilitados en state/plugins/materialized. Sin eso, una sesión nueva
+# vuelve a la config base y queda sin plugins.
+if [ -f "$cfg/noctalia/settings.toml" ]; then
+	install -d "$home/.local/state/noctalia/plugins"
+	cp -a "$cfg/noctalia/settings.toml" "$home/.local/state/noctalia/settings.toml"
+	if [ -d "$cfg/noctalia/plugins/materialized" ]; then
+		install -d "$home/.local/state/noctalia/plugins/materialized"
+		cp -a "$cfg/noctalia/plugins/materialized/." "$home/.local/state/noctalia/plugins/materialized/"
+	fi
+fi
+
+# Wallpaper del perfil (settings.toml lo referencia bajo $HOME/Pictures/...).
+if [ -f "$cfg/noctalia/wallpapers/PinkLady.png" ]; then
+	install -d "$home/Pictures/Wallpapers/cachyos-wallpapers"
+	cp -a "$cfg/noctalia/wallpapers/PinkLady.png" "$home/Pictures/Wallpapers/cachyos-wallpapers/"
+fi
+
+# Los TOML de Noctalia traen el home del doc (b3low-z3r0) escrito; lo paso al
+# home real del usuario.
+sed -i "s#/home/b3low-z3r0#$home#g" \
+	"$cfg/noctalia/config.toml" \
+	"$home/.local/state/noctalia/settings.toml" 2>/dev/null || true
+
+chown -R "$user:$user" "$cfg" "$home/.local/state/noctalia" "$home/Pictures"
