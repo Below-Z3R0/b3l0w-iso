@@ -197,7 +197,6 @@
            - rsync
            - sed
            - snapper
-           - timeshift
            - wget
            - ripgrep
 - name: "b3l0w - ZFS - Kernels"
