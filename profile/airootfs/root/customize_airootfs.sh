@@ -14,6 +14,15 @@ src=/usr/share/b3l0w/calamares-config
 if [[ -d "$src" ]]; then
 	install -d /etc/calamares
 	cp -a "$src"/. /etc/calamares/
+	# Los scripts tienen que quedar ejecutables: el repo los tiene 755 pero
+	# el cp del contenedor llega 644 y pacstrap muere en
+	# /etc/calamares/scripts/pacstrap_calamares con PermissionError.
+	for f in /etc/calamares/scripts/*; do
+		case "$f" in
+		*.hook) chmod 644 "$f" ;;
+		*) chmod 755 "$f" ;;
+		esac
+	done
 fi
 
 # Config de usuario del liveuser (dotfiles + Noctalia + plugins + wallpaper).
