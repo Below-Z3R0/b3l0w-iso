@@ -15,3 +15,17 @@ if [[ -d "$src" ]]; then
 	install -d /etc/calamares
 	cp -a "$src"/. /etc/calamares/
 fi
+
+# Dotfiles del liveuser: la sesión live es Umbriel + Noctalia (barra), igual
+# que el sistema instalado. Sin esto umbriel arranca con la config default
+# (sin autostart de noctalia → sin barra ni fondo).
+dot=/usr/share/b3l0w/dotfiles
+if [[ -d "$dot" ]] && id liveuser >/dev/null 2>&1; then
+	install -d -o liveuser -g liveuser -m 700 /home/liveuser/.config
+	for d in fish noctalia umbriel fastfetch kitty; do
+		[[ -d "$dot/$d" ]] || continue
+		install -d -o liveuser -g liveuser "/home/liveuser/.config/$d"
+		cp -a "$dot/$d/." "/home/liveuser/.config/$d/"
+	done
+	chown -R liveuser:liveuser /home/liveuser/.config
+fi
