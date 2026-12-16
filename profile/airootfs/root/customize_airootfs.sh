@@ -19,11 +19,8 @@ fi
 # Config de usuario del liveuser (dotfiles + Noctalia + plugins + wallpaper).
 # La sesión live es Umbriel + Noctalia (barra), igual que el sistema instalado.
 # Si no, umbriel arranca con la config default y noctalia sin config ni plugins.
+# El instalador se abre solo al entrar: umbriel lo arranca por el autostart de
+# dotfiles/umbriel/config.toml (no lee .desktop de autostart).
 if id liveuser >/dev/null 2>&1; then
 	b3l0w-user-config liveuser
-	# Autostart del instalador en la live (antes lo hacía cachyos-hello).
-	install -d -o liveuser -g liveuser /home/liveuser/.config/autostart
-	cp /usr/share/applications/b3l0w-installer.desktop \
-		/home/liveuser/.config/autostart/b3l0w-installer.desktop
-	chown liveuser:liveuser /home/liveuser/.config/autostart/b3l0w-installer.desktop
 fi
