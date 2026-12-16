@@ -58,7 +58,6 @@ declare -A fsck_types=([btrfs]=1
                        [jfs]=1
                        [minix]=1
                        [msdos]=1
-                       [reiserfs]=1
                        [vfat]=1
                        [xfs]=1
                        [zfs]=1)
@@ -337,6 +336,8 @@ if (( ! interactive )); then
   pacman_args+=(--noconfirm)
 fi
 
+pacman_args+=(--needed)
+
 if [[ $pacman_config ]]; then
   pacman_args+=(--config="$pacman_config")
 fi
@@ -354,7 +355,7 @@ chroot_setup "$newroot" || die "failed to setup chroot %s" "$newroot"
 
 
 msg 'Installing packages to %s' "$newroot"
-if ! pacman -r "$newroot" -Sy "${pacman_args[@]}"; then
+if ! pacman --sysroot "$newroot" -Sy "${pacman_args[@]}"; then
   die 'Failed to install packages to new root'
 fi
 
