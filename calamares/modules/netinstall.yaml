@@ -28,7 +28,6 @@
      - boot-preview
      - kitty-shapes
      - limine
-     - limine-mkinitcpio-hook
      - limine-snapper-sync
 - name: "Base-devel + Common packages"
   description: "Recommended. Don't change unless you know what you're doing (generic)."
