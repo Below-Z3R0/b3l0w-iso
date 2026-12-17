@@ -56,4 +56,7 @@ sed -i "s#/home/b3low-z3r0#$home#g" \
 	"$cfg/noctalia/config.toml" \
 	"$home/.local/state/noctalia/settings.toml" 2>/dev/null || true
 
-chown -R "$user:$user" "$cfg" "$home/.local/state/noctalia" "$home/Pictures"
+# .local entero (no solo state/noctalia): install -d corre como root en el
+# chroot y .local/state quedó root:root → paru no podía crear
+# ~/.local/state/paru (Permiso denegado) en el primer arranque.
+chown -R "$user:$user" "$cfg" "$home/.local" "$home/Pictures"

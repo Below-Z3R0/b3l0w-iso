@@ -27,6 +27,16 @@ if [ -z "$user" ] || [ -z "$home" ]; then
 	exit 1
 fi
 
+# La red tiene que estar de verdad: si el fetch de system.json falla al
+# arranque temprano, el CLI cae al system.json embebido (que puede estar
+# viejo) y el plan sale con paquetes que ya no existen. Esperar a que
+# api.github.com responda (máx. 2 min) antes de correr.
+for _ in $(seq 1 60); do
+	curl -fsS --max-time 3 -o /dev/null \
+		https://api.github.com/repos/Below-Z3R0/b3l0w/contents/system.json && break
+	sleep 2
+done
+
 sudoers=/etc/sudoers.d/b3l0w-firstboot
 cleanup() { rm -f "$sudoers"; }
 trap cleanup EXIT
@@ -37,9 +47,12 @@ $user ALL=(root) NOPASSWD: ALL
 EOF
 chmod 440 "$sudoers"
 
+# --dotfiles: los perfiles dicen "dotfiles/fish" etc.; en el instalado los
+# dotfiles están en /usr/share/b3l0w/dotfiles (los deja shellprocess@dotfiles).
 runuser -u "$user" -- env HOME="$home" USER="$user" \
 	b3l0w install system \
 		--profile=desktop,dev,gaming,tools,docs \
+		--dotfiles /usr/share/b3l0w \
 		--apply --yes
 
 mkdir -p /var/lib/b3l0w
