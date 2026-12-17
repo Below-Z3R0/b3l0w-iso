@@ -17,7 +17,7 @@ puede dejar corrupto el ESP. Va en un contenedor podman con limites
 (4 GB RAM / 10 CPU), con el host como red.
 
 ```bash
-bash ~/Documents/Manteiner/vm/build-iso.sh
+bash ~/Documents/Github/Manteiner/b3l0w-manteiner/scripts/vm/build-iso.sh
 ```
 
 El script:
@@ -33,20 +33,22 @@ Ultimo build: **1024 firmas verificadas, 0 malas**.
 ## Probar en VM
 
 ```bash
-bash ~/Documents/Manteiner/vm/run-vm.sh --reset     # instalacion limpia
-bash ~/Documents/Manteiner/vm/run-vm.sh --no-iso    # sistema ya instalado
+bash ~/Documents/Github/Manteiner/b3l0w-manteiner/scripts/vm/run-vm.sh --reset     # instalacion limpia
+bash ~/Documents/Github/Manteiner/b3l0w-manteiner/scripts/vm/run-vm.sh --no-iso    # sistema ya instalado
 ```
 
 ## Publicar
 
-La ISO pesa ~3.5 GB y GitHub Releases acepta 2 GiB por asset, asi que se
+La ISO pesa ~3.0 GB y GitHub Releases acepta 2 GiB por asset, asi que se
 parte en trozos:
 
 ```bash
-bash ~/Documents/Manteiner/release/iso-publish.sh Below-Z3R0/b3l0w-iso v2026.11.10
+bash ~/Documents/Github/Manteiner/b3l0w-manteiner/scripts/release/iso-publish.sh Below-Z3R0/b3l0w-iso v2026.12.17
 ```
 
-El usuario la reune con `cat b3l0w-*.iso.part* > b3l0w.iso` y verifica
+Se publica en https://github.com/Below-Z3R0/b3l0w-iso (release `v2026.12.17`:
+`part00`, `part01`, `SHA256SUMS`, `SHA256SUMS.asc`). El usuario la reune con
+`cat b3l0w-*.iso.part* > b3l0w.iso` y verifica
 con `SHA256SUMS` + `SHA256SUMS.asc`.
 
 ## Documentacion
