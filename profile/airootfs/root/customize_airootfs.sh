@@ -10,6 +10,11 @@
 # "exists in filesystem".
 set -euo pipefail
 
+# os-release propio de b3l0wz3r0-os. El paquete cachyos-release lo pisa en
+# pacstrap (los paquetes se instalan después del overlay del perfil), así que
+# se re-aplica acá, ya en el chroot y antes del squashfs.
+install -Dm644 /usr/share/b3l0w/os-release /etc/os-release
+
 src=/usr/share/b3l0w/calamares-config
 if [[ -d "$src" ]]; then
 	install -d /etc/calamares
