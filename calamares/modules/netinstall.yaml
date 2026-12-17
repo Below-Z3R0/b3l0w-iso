@@ -14,6 +14,7 @@
      - cachyos-rate-mirrors
      - cachyos-packageinstaller
      - cachyos-settings
+     - cachyos-micro-settings
      - chwd
      - cachyos-v3-mirrorlist
      - cachyos-zsh-config
@@ -223,6 +224,8 @@
      - linux-cachyos-cacule-headers
      - linux-cachyos-hardened
      - linux-cachyos-hardened-headers
+     - linux-cachyos-lts
+     - linux-cachyos-lts-headers
 - name: "NVIDIA Drivers"
   description: "Select them if you want to use the nvidia drivers"
   hidden: false
