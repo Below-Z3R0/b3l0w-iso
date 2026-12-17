@@ -6,7 +6,6 @@
   packages:
      - btop
      - cachyos-fish-config
-     - cachyos-hello
      - cachyos-hooks
      - cachyos-kernel-manager
      - cachyos-keyring
