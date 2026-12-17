@@ -1,27 +1,27 @@
 # b3l0wz3r0-os — primer arranque del sistema instalado.
 #
-# Lo que necesita red (flatpaks del perfil desktop) no se puede hacer en el
-# chroot de Calamares. Corre una sola vez: al terminar toca el marcador
-# /var/lib/b3l0w/firstboot-done y no vuelve a ejecutarse.
+# Corre /usr/local/bin/b3l0w-firstboot: `b3l0w install system` con todos los
+# profiles (desktop, dev, gaming, tools, docs) — lo que necesita red y no se
+# puede hacer en el chroot de Calamares.
 #
-# Si flatpak no está instalado todavía (p. ej. porque falta correr
-# `b3l0w install system --profile=desktop --apply`), el unit se saltea por
-# la Condition y no deja marcador: cuando flatpak aparezca, corre al
-# siguiente arranque.
+# Una sola vez: el script toca /var/lib/b3l0w/firstboot-done al terminar. Si
+# falla (sin red, etc.) no lo toca y el unit corre de nuevo en el próximo
+# arranque.
 [Unit]
-Description=b3l0w firstboot: flatpaks del perfil
+Description=b3l0w firstboot: b3l0w install system (perfiles desktop,dev,gaming,tools,docs)
 After=network-online.target
 Wants=network-online.target
 ConditionPathExists=!/var/lib/b3l0w/firstboot-done
-ConditionPathExists=/usr/bin/flatpak
+ConditionPathExists=/usr/bin/b3l0w
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/bin/flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-ExecStart=/usr/bin/flatpak install -y flathub app.zen_browser.zen org.upscayl.Upscayl org.vinegarhq.Sober
-ExecStartPost=/usr/bin/mkdir -p /var/lib/b3l0w
-ExecStartPost=/usr/bin/touch /var/lib/b3l0w/firstboot-done
+ExecStart=/usr/local/bin/b3l0w-firstboot
+# instala ~200 paquetes y compila AUR: sin límite de tiempo
+TimeoutStartSec=0
+StandardOutput=append:/var/log/b3l0w-firstboot.log
+StandardError=append:/var/log/b3l0w-firstboot.log
 
 [Install]
 WantedBy=multi-user.target

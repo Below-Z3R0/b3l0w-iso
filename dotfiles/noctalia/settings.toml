@@ -661,6 +661,7 @@ color = "primary"
 [widget.brightness]
 icon_color = "secondary"
 show_label = false
+show_when_unavailable = true
 
 [widget.cat]
 type = "dotnetrob/cat:cat"

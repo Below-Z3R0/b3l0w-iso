@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+#
+# b3l0wz3r0-os — primer arranque del sistema instalado.
+#
+# Corre lo que necesita red y no se puede hacer en el chroot de Calamares:
+# `b3l0w install system` con todos los profiles (desktop, dev, gaming, tools,
+# docs): paquetes de repo, AUR, flatpaks, servicios, grupos y dotfiles.
+#
+# Una sola vez: al terminar escribe /var/lib/b3l0w/firstboot-done. Si falla
+# (sin red, etc.) no lo escribe y systemd lo reintenta en el próximo arranque.
+#
+# Lo lanza b3l0w-firstboot.service (root). `b3l0w install system` está pensado
+# para correr como el usuario (usa `sudo` para pacman/systemctl/usermod y paru
+# para los AUR): por eso se le da NOPASSWD temporal a ese usuario mientras
+# dura el comando (se borra al salir con el trap).
+set -euo pipefail
+
+DONE=/var/lib/b3l0w/firstboot-done
+[ -e "$DONE" ] && exit 0
+
+# el usuario de la sesión: el primer uid normal (>= 1000)
+user="$(getent passwd | awk -F: '$3 >= 1000 && $3 < 65534 { print $1; exit }')"
+home="$(getent passwd "${user:-nadie}" 2>/dev/null | cut -d: -f6 || true)"
+if [ -z "$user" ] || [ -z "$home" ]; then
+	echo "b3l0w-firstboot: no hay usuario humano (uid >= 1000)" >&2
+	exit 1
+fi
+
+sudoers=/etc/sudoers.d/b3l0w-firstboot
+cleanup() { rm -f "$sudoers"; }
+trap cleanup EXIT
+
+cat > "$sudoers" <<EOF
+# temporal: lo escribe /usr/local/bin/b3l0w-firstboot y lo borra al terminar
+$user ALL=(root) NOPASSWD: ALL
+EOF
+chmod 440 "$sudoers"
+
+runuser -u "$user" -- env HOME="$home" USER="$user" \
+	b3l0w install system \
+		--profile=desktop,dev,gaming,tools,docs \
+		--apply --yes
+
+mkdir -p /var/lib/b3l0w
+touch "$DONE"
