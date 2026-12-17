@@ -13,7 +13,7 @@ order = [ "top", "bottom", "right", "bar" ]
     capsule = false
     capsule_opacity = 0.4999999888241291
     capsule_thickness = 0.6499999891966581
-    center = [ "workspaces", "launcher", "clock", "theme_mode", "settings_2" ]
+    center = [ "workspaces", "launcher", "clock", "theme_mode" ]
     contact_shadow = false
     end = [ "bar_3", "group:g4", "group:g5", "group:g1", "power_profile", "session" ]
     layer = "overlay"
@@ -451,9 +451,6 @@ result_placement = "attached"
 
 [plugin_settings."b3l0w/kanban"]
 
-[plugin_settings."b3l0w/settings"]
-panel_position = "center"
-
 [plugin_settings."barrulus/umbriel-shaders"]
 shaders_placement = "attached"
 
@@ -490,30 +487,24 @@ enabled = [
     "b3l0w/audio",
     "ishan0121/wallpaper-deck",
     "b3l0w/containers",
-    "soul/umbriel-keybinds",
-    "b3l0w/settings"
+    "soul/umbriel-keybinds"
 ]
 
     [[plugins.source]]
-    kind = "git"
-    location = "https://github.com/noctalia-dev/official-plugins"
+    kind = "path"
+    location = "~/.config/noctalia/plugins/sources/official"
     name = "official"
 
     [[plugins.source]]
-    kind = "git"
-    location = "https://github.com/noctalia-dev/community-plugins"
+    kind = "path"
+    location = "~/.config/noctalia/plugins/sources/community"
     name = "community"
 
     [[plugins.source]]
-    enabled = false
-    kind = "git"
-    location = "https://github.com/Below-Z3R0/b3l0w-plugins"
+    kind = "path"
+    location = "~/.config/noctalia/plugins/sources/b3l0w"
     name = "b3l0w"
 
-    [[plugins.source]]
-    kind = "path"
-    location = "~/.config/noctalia/plugins-dev"
-    name = "b3l0w-dev"
 
 [shell]
 app_icon_color = "primary"
@@ -733,9 +724,6 @@ label_show_units = false
 
 [widget.session]
 color = "error"
-
-[widget.settings_2]
-type = "b3l0w/settings:settings"
 
 [widget.shaders-bar]
 type = "barrulus/umbriel-shaders:shaders-bar"

@@ -10,7 +10,7 @@ Se aplican **con backup**: si el destino existe, queda como `<destino>.bak-<fech
 | `fish/` | `~/.config/fish` | `config.fish` (prompt, aliases, greeting) y `functions/` (`ver`, `vy`, `vn`) |
 | `yazi/` | `~/.config/yazi` | `yazi.toml` (openers), `keymap.toml` y `theme.toml` |
 | `fastfetch/` | `~/.config/fastfetch` | las tres configs del greeting (completa, min, micro) |
-| `noctalia/` | `~/.config/noctalia` | `config.toml` (base), `settings.toml` (overrides de la UI), `templates/`, `plugins/materialized/` (plugins habilitados), `plugins-dev/settings/` (fuente path del plugin `b3l0w/settings`), `wallpapers/` |
+| `noctalia/` | `~/.config/noctalia` | `config.toml` (base), `settings.toml` (overrides de la UI), `templates/`, `plugins/materialized/` (plugins habilitados), `plugins/sources/{official,community,b3l0w}/` (fuentes `kind = "path"` de plugins, para que se descubran sin red), `wallpapers/` |
 | `umbriel/` | `~/.config/umbriel` | `config.toml` (keybinds) + `noctalia.toml` |
 | `kitty/` | `~/.config/kitty` | `kitty.conf` + `themes/noctalia.conf` y `noctalia-dark.conf` |
 
@@ -29,9 +29,16 @@ Se aplican **con backup**: si el destino existe, queda como `<destino>.bak-<fech
 no escribe ahí: guarda lo que cambiás en `~/.local/state/noctalia/settings.toml`,
 que **pisa** al config. Por eso el archivo puede decir una cosa y la UI otra.
 
-Se versionan los dos (`config.toml` y `settings.toml`), más los plugins ya
+Se versionan los dos (`config.toml` y `settings.toml`), los plugins ya
 materializados (`plugins/materialized/`, lo que Noctalia exporta al habilitarlos),
-la fuente path de `b3l0w/settings` (`plugins-dev/settings/`) y el wallpaper.
+las fuentes de plugins (`plugins/sources/{official,community,b3l0w}/`) y el
+wallpaper. Las fuentes van como `kind = "path"` en `settings.toml` (apuntan a
+`~/.config/noctalia/plugins/sources/<nombre>`): así el shell descubre los plugins
+sin clonar nada de GitHub y la ISO funciona 100% offline. Las fuentes git no
+sirven offline (el clon se descarga al arrancar) y un clon sin `.git` se rechaza.
+El plugin `b3l0w/settings` (fuente dev `plugins-dev`, path a un worktree local)
+no va en la ISO: no está en `enabled`.
+
 `b3l0w-user-config` (en la ISO: `/usr/local/bin/b3l0w-user-config`) los copia al
 home, manda `settings.toml` + `plugins/materialized/` a
 `~/.local/state/noctalia/` y reemplaza `/home/b3low-z3r0` por el home real en los

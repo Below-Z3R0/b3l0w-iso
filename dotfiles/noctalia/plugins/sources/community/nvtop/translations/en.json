@@ -1,0 +1,174 @@
+{
+  "nvtop": {
+    "fan_speed": "Fan Speed",
+    "gpu_clock": "GPU Clock",
+    "gpu_load": "GPU Load",
+    "memory_clock": "Memory Clock",
+    "memory_free": "Memory Free",
+    "memory_total": "Memory Total",
+    "memory_used": "Memory Used",
+    "nodata": "No data available",
+    "power": "Power",
+    "process": {
+      "cmdline": {
+        "label": "Command Line",
+        "tip": "Process Command Line"
+      },
+      "decode": {
+        "label": "DEC",
+        "tip": "Video Decoder Usage"
+      },
+      "encode": {
+        "label": "ENC",
+        "tip": "Video Encoder Usage"
+      },
+      "encode_decode": {
+        "label": "ENC/DEC",
+        "tip": "Video Encoder/Decoder Usage"
+      },
+      "gpu_mem": {
+        "label": "VRAM",
+        "tip": "GPU Memory Usage"
+      },
+      "gpu_usage": {
+        "label": "GPU",
+        "tip": "GPU Usage"
+      },
+      "pid": {
+        "label": "PID",
+        "tip": "Process ID"
+      }
+    },
+    "process_buttons": {
+      "cancel": {
+        "label": "Cancel",
+        "tip": "Cancel the expanded process view"
+      },
+      "copy_cmdline": {
+        "label": "Copy Command Line",
+        "tip": "Copy the process command line to the clipboard"
+      },
+      "copy_pid": {
+        "label": "Copy PID",
+        "tip": "Copy the process ID to the clipboard"
+      },
+      "force_kill": {
+        "label": "Terminate",
+        "tip": "Force kill the expanded process (SIGKILL)"
+      },
+      "kill": {
+        "label": "Kill",
+        "tip": "Kill the expanded process (SIGINT)"
+      }
+    },
+    "temperature": "Temperature"
+  },
+  "settings": {
+    "color_dark_gpu_fill": {
+      "description": "Select the fill color for the GPU gauge in dark mode",
+      "label": "GPU fill color (dark)"
+    },
+    "color_dark_gpu_label": {
+      "description": "Select the label color for the GPU gauge in dark mode",
+      "label": "GPU label color (dark)"
+    },
+    "color_dark_gpu_subtext": {
+      "description": "Select the subtext color for the GPU gauge in dark mode",
+      "label": "GPU subtext color (dark)"
+    },
+    "color_dark_gpu_track": {
+      "description": "Select the track color for the GPU gauge in dark mode",
+      "label": "GPU track color (dark)"
+    },
+    "color_dark_gpu_value": {
+      "description": "Select the value color for the GPU gauge in dark mode",
+      "label": "GPU value color (dark)"
+    },
+    "color_dark_mem_fill": {
+      "description": "Select the fill color for the VRAM gauge in dark mode",
+      "label": "VRAM fill color (dark)"
+    },
+    "color_dark_mem_label": {
+      "description": "Select the label color for the VRAM gauge in dark mode",
+      "label": "VRAM label color (dark)"
+    },
+    "color_dark_mem_subtext": {
+      "description": "Select the subtext color for the VRAM gauge in dark mode",
+      "label": "VRAM subtext color (dark)"
+    },
+    "color_dark_mem_track": {
+      "description": "Select the track color for the VRAM gauge in dark mode",
+      "label": "VRAM track color (dark)"
+    },
+    "color_dark_mem_value": {
+      "description": "Select the value color for the VRAM gauge in dark mode",
+      "label": "VRAM value color (dark)"
+    },
+    "color_light_gpu_fill": {
+      "description": "Select the fill color for the GPU gauge in light mode",
+      "label": "GPU fill color (light)"
+    },
+    "color_light_gpu_label": {
+      "description": "Select the label color for the GPU gauge in light mode",
+      "label": "GPU label color (light)"
+    },
+    "color_light_gpu_subtext": {
+      "description": "Select the subtext color for the GPU gauge in light mode",
+      "label": "GPU subtext color (light)"
+    },
+    "color_light_gpu_track": {
+      "description": "Select the track color for the GPU gauge in light mode",
+      "label": "GPU track color (light)"
+    },
+    "color_light_gpu_value": {
+      "description": "Select the value color for the GPU gauge in light mode",
+      "label": "GPU value color (light)"
+    },
+    "color_light_mem_fill": {
+      "description": "Select the fill color for the VRAM gauge in light mode",
+      "label": "VRAM fill color (light)"
+    },
+    "color_light_mem_label": {
+      "description": "Select the label color for the VRAM gauge in light mode",
+      "label": "VRAM label color (light)"
+    },
+    "color_light_mem_subtext": {
+      "description": "Select the subtext color for the VRAM gauge in light mode",
+      "label": "VRAM subtext color (light)"
+    },
+    "color_light_mem_track": {
+      "description": "Select the track color for the VRAM gauge in light mode",
+      "label": "VRAM track color (light)"
+    },
+    "color_light_mem_value": {
+      "description": "Select the value color for the VRAM gauge in light mode",
+      "label": "VRAM value color (light)"
+    },
+    "delay": {
+      "description": "Select the refresh rate (1 == 0.1s)",
+      "label": "Refresh rate"
+    },
+    "process_hover_background": {
+      "description": "Select the background color for hovered process rows",
+      "label": "Process hover background"
+    },
+    "process_hover_color": {
+      "description": "Select the text color for hovered process rows",
+      "label": "Process hover text color"
+    },
+    "show_tips": {
+      "description": "Enable or disable tooltips for process rows",
+      "label": "Show tooltips"
+    },
+    "sort_column_background": {
+      "description": "Select the background color for the sort column",
+      "label": "Sort column background"
+    },
+    "sort_column_color": {
+      "description": "Select the text color for the sort column",
+      "label": "Sort column text color"
+    }
+  },
+  "tip_close": "Close",
+  "tip_settings": "Plugin settings"
+}
