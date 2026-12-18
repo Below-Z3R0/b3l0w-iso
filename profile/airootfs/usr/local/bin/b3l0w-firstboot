@@ -27,31 +27,10 @@ if [ -z "$user" ] || [ -z "$home" ]; then
 	exit 1
 fi
 
-# limine.conf: sacar los grupos de SO vacíos. Durante el pacstrap,
-# mientras /etc/os-release todavía era el de CachyOS, limine-entry-tool
-# creó el grupo "/+CachyOS"; después el nuestro quedó con las entradas y
-# el viejo solo con la cabecera. Ese grupo fantasma corre los índices de
-# default_entry y el menú de Limine deja de auto-arrancar (se queda
-# esperando una tecla). Se saca si no tiene ninguna entrada.
-limpia_limine() {
-	[ -f /boot/limine.conf ] || return 0
-	awk '
-		/^\/\+/ { pend = $0; next }
-		pend != "" {
-			if ($0 ~ /^\//) { pend = "" }
-			else { print pend; pend = "" }
-		}
-		{ print }
-		END { if (pend != "") print pend }
-	' /boot/limine.conf > /boot/limine.conf.tmp
-	if ! cmp -s /boot/limine.conf /boot/limine.conf.tmp; then
-		mv /boot/limine.conf.tmp /boot/limine.conf
-		echo "b3l0w-firstboot: limine.conf sin grupos vacíos"
-	else
-		rm -f /boot/limine.conf.tmp
-	fi
-}
-limpia_limine
+# limine.conf: sacar el grupo vacío "/+CachyOS" que puede quedar del
+# pacstrap (limine-entry-tool lo crea con el os-release de CachyOS). Ese
+# nodo corre los índices de default_entry y el menú no auto-arranca.
+/usr/local/bin/b3l0w-limine-clean || echo "b3l0w-firstboot: b3l0w-limine-clean falló" >&2
 
 # La red tiene que estar de verdad: si el fetch de system.json falla al
 # arranque temprano, el CLI cae al system.json embebido (que puede estar

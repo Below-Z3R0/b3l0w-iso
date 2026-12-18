@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+#
+# Saca los grupos de SO vacíos de limine.conf.
+#
+# Durante el pacstrap, mientras /etc/os-release del target todavía es el de
+# CachyOS, limine-entry-tool crea el grupo "/+CachyOS"; después el grupo
+# b3l0wz3r0-os queda con las entradas y el viejo solo con la cabecera. Ese
+# nodo fantasma corre los índices de default_entry y el menú de Limine deja
+# de auto-arrancar (se queda esperando una tecla).
+#
+#   uso: b3l0w-limine-clean [raíz]     (por defecto /; desde Calamares: ${ROOT})
+set -euo pipefail
+
+root=${1:-/}
+conf="${root%/}/boot/limine.conf"
+[ -f "$conf" ] || exit 0
+
+awk '
+	/^\/\+/ { pend = $0; next }
+	pend != "" {
+		if ($0 ~ /^\//) { pend = "" }
+		else { print pend; pend = "" }
+	}
+	{ print }
+	END { if (pend != "") print pend }
+' "$conf" > "$conf.tmp"
+
+if cmp -s "$conf" "$conf.tmp"; then
+	rm -f "$conf.tmp"
+else
+	mv "$conf.tmp" "$conf"
+fi

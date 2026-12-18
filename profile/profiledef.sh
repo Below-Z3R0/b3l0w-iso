@@ -36,5 +36,6 @@ file_permissions=(
   ["/usr/local/bin/pkexec-wrapper"]="0:0:755"
   ["/usr/local/bin/b3l0w-user-config"]="0:0:755"
   ["/usr/local/bin/b3l0w-firstboot"]="0:0:755"
+  ["/usr/local/bin/b3l0w-limine-clean"]="0:0:755"
   ["/usr/local/bin/b3l0w-installer"]="0:0:755"
 )
