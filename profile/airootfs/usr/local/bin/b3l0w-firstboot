@@ -27,6 +27,32 @@ if [ -z "$user" ] || [ -z "$home" ]; then
 	exit 1
 fi
 
+# limine.conf: sacar los grupos de SO vacíos. Durante el pacstrap,
+# mientras /etc/os-release todavía era el de CachyOS, limine-entry-tool
+# creó el grupo "/+CachyOS"; después el nuestro quedó con las entradas y
+# el viejo solo con la cabecera. Ese grupo fantasma corre los índices de
+# default_entry y el menú de Limine deja de auto-arrancar (se queda
+# esperando una tecla). Se saca si no tiene ninguna entrada.
+limpia_limine() {
+	[ -f /boot/limine.conf ] || return 0
+	awk '
+		/^\/\+/ { pend = $0; next }
+		pend != "" {
+			if ($0 ~ /^\//) { pend = "" }
+			else { print pend; pend = "" }
+		}
+		{ print }
+		END { if (pend != "") print pend }
+	' /boot/limine.conf > /boot/limine.conf.tmp
+	if ! cmp -s /boot/limine.conf /boot/limine.conf.tmp; then
+		mv /boot/limine.conf.tmp /boot/limine.conf
+		echo "b3l0w-firstboot: limine.conf sin grupos vacíos"
+	else
+		rm -f /boot/limine.conf.tmp
+	fi
+}
+limpia_limine
+
 # La red tiene que estar de verdad: si el fetch de system.json falla al
 # arranque temprano, el CLI cae al system.json embebido (que puede estar
 # viejo) y el plan sale con paquetes que ya no existen. Esperar a que
@@ -54,6 +80,16 @@ runuser -u "$user" -- env HOME="$home" USER="$user" \
 		--profile=desktop,dev,gaming,tools,docs \
 		--dotfiles /usr/share/b3l0w \
 		--apply --yes
+
+# Recomputar los hashes de limine.conf al final. Durante la instalación el
+# hook de pacman ("updating linux initcpios") ya corre limine-mkinitcpio,
+# pero los syncs de limine-snapper-sync (cada snapshot de snapper durante
+# los AUR) dejaban limine.conf con el hash viejo del install → Limine
+# paniquea al arrancar: "Blake2b hash for URI ... initramfs does not match".
+# Una pasada final de limine-mkinitcpio (reconstruye, copia y re-hashea)
+# deja el menú consistente.
+limine-mkinitcpio >/dev/null 2>&1 || \
+	echo "b3l0w-firstboot: limine-mkinitcpio falló (hashes de limine.conf pueden quedar viejos)" >&2
 
 mkdir -p /var/lib/b3l0w
 touch "$DONE"
