@@ -191,6 +191,7 @@ zenity
 xdg-user-dirs
 noto-fonts-emoji
 b3l0w-desktop-meta
+kitty-shapes
 
 # b3l0w: utilaje de escritorio en la live (la base CachyOS lo trae, nuestro recorte lo había dejado fuera)
 git
