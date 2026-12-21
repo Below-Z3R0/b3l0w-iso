@@ -4,7 +4,12 @@ if pacman -Qq limine 2>/dev/null; then
     limine_snapper_config="/etc/limine-snapper-sync.conf"
 
     if [ -e "$limine_snapper_config" ]; then
-        sed -i 's/TARGET_OS_NAME=".*"/TARGET_OS_NAME="b3l0w"/' "$limine_snapper_config"
+        # TARGET_OS_NAME = PRETTY_NAME del os-release: es el nombre con el que
+        # limine-entry-tool crea el grupo en /boot/limine.conf (/+b3l0wz3r0-os).
+        # El default trae la linea COMENTADA (#TARGET_OS_NAME="CachyOS"), asi
+        # que sin el ^#\? el sed reemplazaba dentro del comentario y quedaba
+        # sin efecto; y "b3l0w" no coincidia con el grupo.
+        sed -i 's/^#\?[[:space:]]*TARGET_OS_NAME=.*/TARGET_OS_NAME="b3l0wz3r0-os"/' "$limine_snapper_config"
 
         # It's NOT right, but we have no choice because the snapper setup doesn't
         # work correctly at pacstrap step.
