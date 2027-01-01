@@ -2,6 +2,34 @@
 
 Perfil de la ISO de **b3l0wz3r0-os** sobre CachyOS.
 
+## Descarga
+
+**Google Drive** (cualquiera con el enlace puede abrirlo):
+
+https://drive.google.com/file/d/1fjSe0krsxE3GAGlX6nZlJYMSLOONoVGL/view?usp=sharing
+
+| | |
+| --- | --- |
+| Archivo | `b3l0w-2027.01.01-x86_64.iso` |
+| Tamaño | 3.226.517.504 bytes (3,23 GB) |
+| SHA256 | `08bd85d2061380f780be9378b41b658604714a4c1c46d8d89407894deee818f4` |
+
+Verificar la descarga:
+
+```bash
+sha256sum b3l0w-2027.01.01-x86_64.iso                    # Linux
+certutil -hashfile b3l0w-2027.01.01-x86_64.iso SHA256    # Windows
+```
+
+Drive avisa "No se puede analizar en busca de virus" por el tamaño: hay que
+tocar "Descargar de todos modos". El espejo por GitHub Releases (partes)
+esta en [Publicar](#publicar).
+
+Instalar: pendrive con Ventoy (copiar el `.iso` a la particion Ventoy), o
+Rufus en modo DD / `dd` en Linux; arranque UEFI (Secure Boot desactivado si
+no arranca) y el instalador de Calamares. El primer arranque corre
+`b3l0w-firstboot` con internet.
+
 ## Estructura
 
 - `profile/` — perfil archiso (fork de `CachyOS-Live-ISO/archiso`)
